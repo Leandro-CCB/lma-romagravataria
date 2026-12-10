@@ -2123,22 +2123,38 @@ export default function RomaErpPage() {
                     onChange={(e) => setNewBlogImagem(e.target.value)}
                     className="w-full rounded-lg border border-zinc-700 bg-black px-3 py-2"
                   />
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={async (e) => {
-                      const file = e.target.files?.[0];
-                      if (!file) return;
-                      setUploadingImg(true);
-                      try {
-                        const url = await compressAndUploadImage(file, 'blog');
-                        setNewBlogImagem(url);
-                      } finally {
-                        setUploadingImg(false);
-                      }
-                    }}
-                    className="w-full text-zinc-300"
-                  />
+                  <div className="rounded-xl border border-dashed border-[#D4AF37]/40 bg-black/50 p-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold text-zinc-300">Imagem de Destaque</span>
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37] px-3 py-1.5 text-[11px] font-bold text-black hover:brightness-110 transition">
+                        <span>📷 Procurar Imagem</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            if (!file) return;
+                            setUploadingImg(true);
+                            try {
+                              const url = await compressAndUploadImage(file, 'blog');
+                              setNewBlogImagem(url);
+                            } finally {
+                              setUploadingImg(false);
+                            }
+                          }}
+                        />
+                      </label>
+                    </div>
+                    {newBlogImagem && (
+                      <img
+                        src={newBlogImagem}
+                        alt="Prévia do artigo"
+                        className="h-16 w-16 rounded-lg object-cover border border-zinc-700"
+                      />
+                    )}
+                    {uploadingImg && <p className="text-[11px] text-[#D4AF37]">Comprimindo e enviando...</p>}
+                  </div>
                 </div>
                 <button
                   type="submit"
@@ -2217,22 +2233,38 @@ export default function RomaErpPage() {
                       className="w-full rounded-lg border border-zinc-700 bg-black px-3 py-2"
                       placeholder="URL da Imagem Destaque"
                     />
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={async (e) => {
-                        const file = e.target.files?.[0];
-                        if (!file) return;
-                        setUploadingImg(true);
-                        try {
-                          const url = await compressAndUploadImage(file, 'blog');
-                          setEditingBlog((prev: any) => (prev ? { ...prev, imagem_url: url } : null));
-                        } finally {
-                          setUploadingImg(false);
-                        }
-                      }}
-                      className="w-full text-zinc-300"
-                    />
+                    <div className="rounded-xl border border-dashed border-[#D4AF37]/40 bg-black/50 p-3 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-zinc-300">Imagem de Destaque</span>
+                        <label className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37] px-3 py-1.5 text-[11px] font-bold text-black hover:brightness-110 transition">
+                          <span>📷 Procurar Imagem</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              setUploadingImg(true);
+                              try {
+                                const url = await compressAndUploadImage(file, 'blog');
+                                setEditingBlog((prev: any) => (prev ? { ...prev, imagem_url: url } : null));
+                              } finally {
+                                setUploadingImg(false);
+                              }
+                            }}
+                          />
+                        </label>
+                      </div>
+                      {editingBlog.imagem_url && (
+                        <img
+                          src={editingBlog.imagem_url}
+                          alt={editingBlog.titulo || 'Prévia'}
+                          className="h-16 w-16 rounded-lg object-cover border border-zinc-700"
+                        />
+                      )}
+                      {uploadingImg && <p className="text-[11px] text-[#D4AF37]">Comprimindo e enviando...</p>}
+                    </div>
                     <div className="flex justify-end gap-2 pt-2">
                       <button
                         type="button"

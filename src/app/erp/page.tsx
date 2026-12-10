@@ -64,6 +64,7 @@ export default function RomaErpPage() {
     toggleComissaoPaga,
     atualizarLeadStatus,
     salvarProduto,
+    excluirProduto,
     salvarBlogPost,
     excluirBlogPost,
     excluirLead,
@@ -1434,12 +1435,26 @@ export default function RomaErpPage() {
                         </button>
                       </div>
                     </div>
-                    <button
-                      onClick={() => setEditingProd(p)}
-                      className="mt-3 w-full rounded-lg border border-[#D4AF37]/40 bg-[#D4AF37]/10 py-1.5 font-bold text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
-                    >
-                      Editar Item & Foto
-                    </button>
+                    <div className="mt-3 flex gap-2">
+                      <button
+                        onClick={() => setEditingProd(p)}
+                        className="flex-1 rounded-lg border border-[#D4AF37]/40 bg-[#D4AF37]/10 py-1.5 font-bold text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
+                      >
+                        Editar Item & Foto
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (confirm(`Excluir o produto "${p.nome}"?`)) {
+                            excluirProduto(p.id);
+                          }
+                        }}
+                        className="inline-flex items-center justify-center gap-1 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 font-bold text-red-400 hover:bg-red-500 hover:text-white"
+                        title="Excluir item"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Excluir</span>
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

@@ -256,6 +256,14 @@ export function useRomaStore() {
     });
   }, []);
 
+  const excluirProduto = useCallback((id: string) => {
+    setProdutos((prev) => {
+      const next = prev.filter((p) => p.id !== id);
+      saveLocal(KEYS.produtos, next);
+      return next;
+    });
+  }, []);
+
   const salvarBlogPost = useCallback((post: RomaBlogPost) => {
     setBlogPosts((prev) => {
       const exists = prev.some((b) => b.id === post.id);
@@ -353,6 +361,7 @@ export function useRomaStore() {
     atualizarPedidoStatus,
     toggleComissaoPaga,
     salvarProduto,
+    excluirProduto,
     salvarBlogPost,
     excluirBlogPost,
     excluirLead,

@@ -271,6 +271,11 @@ export function useRomaStore() {
       saveLocal(KEYS.blog, next);
       return next;
     });
+    if (isSupabaseConfigured && supabase) {
+      supabase.from('roma_blog_posts').upsert(post, { onConflict: 'id' }).then(({ error }) => {
+        if (error) console.error('Erro ao salvar post no Supabase:', error);
+      });
+    }
   }, []);
 
   const excluirBlogPost = useCallback((id: string) => {
@@ -279,6 +284,11 @@ export function useRomaStore() {
       saveLocal(KEYS.blog, next);
       return next;
     });
+    if (isSupabaseConfigured && supabase) {
+      supabase.from('roma_blog_posts').delete().eq('id', id).then(({ error }) => {
+        if (error) console.error('Erro ao excluir post no Supabase:', error);
+      });
+    }
   }, []);
 
   const excluirLead = useCallback((id: string) => {

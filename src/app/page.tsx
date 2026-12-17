@@ -204,7 +204,14 @@ export default function RomaStorePage() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface-alt)] py-14">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 md:grid-cols-2">
+        <img
+          src="/hero-bg.gif"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--surface-alt)]/85 via-[var(--surface-alt)]/65 to-[var(--surface-alt)]/75" />
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 md:grid-cols-2">
           <div className="space-y-5">
             <span className="inline-block rounded-full border border-[#184E45]/25 bg-[#184E45]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#184E45]">
               Alfaiataria & Moda Social Masculina
